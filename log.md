@@ -18,6 +18,7 @@
 
 ### Abalone :
 - Ticket : #25 [From:DotsAndBoxes] Fatal error lors d'une partie
+- Ticket : #26 [From:DotsAndBoxes] Bot vs Bot
 
 ### Blokus :
 - Ticket : #25 [From:DotsAndBoxes] Clignotement
