@@ -8,7 +8,8 @@ open Apitype
 
 (* Exemple de bot stupid *)
 let stupid_bot : bot =
-	fun ((_,_,map) : game_view) ->
+	fun (gv : game_view) ->
+		let map = gv.map in 
 		if is_full map then 
 			raise (Invalid_argument "La partie est finie")
 		else 

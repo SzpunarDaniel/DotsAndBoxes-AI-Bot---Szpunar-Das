@@ -8,7 +8,7 @@ type play = int * int * side
 
 
 
-type game_view = int * int list * map
+type game_view = {id: int; score: int list; map: map}
 type bot = game_view -> play
 type player = 
 | Player of int 

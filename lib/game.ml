@@ -12,7 +12,7 @@ open Utils
  * act : applique le coup spécifique d'un joueur sur l'état du jeu
 *)
 
-let view (id : int) (gs : game_state) : game_view = (id, Array.to_list gs.score, copy_map gs.map)
+let view (id : int) (gs : game_state) : game_view = {id = id; score = Array.to_list gs.score; map = copy_map gs.map}
 let update_score (score : int array) (id : int) (v : int) = score.(id) <- score.(id) + v
 
 (* Vérifie que le coup est valide puis l'applique *)
