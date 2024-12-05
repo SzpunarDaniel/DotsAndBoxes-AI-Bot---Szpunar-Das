@@ -179,8 +179,8 @@ let buf_of_line line (m : map) =
 					(Buffer.add_string buf1 "&&&&&&";
 					Buffer.add_string buf2 "&&&&&&")
 				| CompletedBy(k) ->
-					(Buffer.add_string buf1 ("!!P" ^ string_of_int k ^ "!!");
-					Buffer.add_string buf2 "!!!!!!"));
+					(Buffer.add_string buf1 ("\x1b[3" ^ string_of_int (((k+3) mod 8)) ^"m!!P"^ string_of_int k ^ "!!\x1b[0m");
+					Buffer.add_string buf2 ("\x1b[3" ^ string_of_int (((k + 3) mod 8)) ^"m!!!!!!\x1b[0m")));
 
 			(if get_wall_val c S then
 				Buffer.add_string buf3 "------"
