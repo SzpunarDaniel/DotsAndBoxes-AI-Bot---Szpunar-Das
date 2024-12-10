@@ -7,9 +7,9 @@ open Apitype
  *)
 
 (* Exemple de bot stupid *)
-let stupid_bot : bot =
-	fun (gv : game_view) ->
-		let map = gv.map in 
+let stupid_bot : botPlay =
+	fun (gs: game_state) ->
+		let map = gs.map in 
 		if is_full map then 
 			raise (Invalid_argument "La partie est finie")
 		else 
@@ -27,3 +27,7 @@ let stupid_bot : bot =
 				raise (Invalid_argument "Aucun coup possible")
 			else
 				!p
+
+
+let botList : botPlay list = [stupid_bot]
+let get_bot_by_id n = List.nth botList n

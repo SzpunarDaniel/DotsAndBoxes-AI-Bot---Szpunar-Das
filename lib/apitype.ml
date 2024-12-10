@@ -9,15 +9,16 @@ type play = int * int * side
 
 
 type game_view = {id: int; score: int list; map: map}
-type bot = game_view -> play
+type botId = int (* Id du bot dans la liste des bots disponibles *)
 type player = 
 | Player of int 
-| Bot of int * bot
+| Bot of int * botId
 type game_state = {
 	score : int array; 
 	player_list : player list; 
 	cur_player : player; 
 	map : map }
+type botPlay = game_state -> play (* fonction du bot qui renvoie le coup joué par le bot *)
 type outcome = 
 | Next of game_state
 | Error of (player * string)

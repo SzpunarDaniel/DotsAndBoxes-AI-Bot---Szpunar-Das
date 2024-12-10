@@ -10,9 +10,6 @@ open Dnb.Apitype
  * lui attribuant un id en fonction de l'indice dans cette dernière.
 *)
 
-let (botList : bot list) = [stupid_bot]
-let get_bot_by_id = List.nth botList
-
 let rec ask_user_dimensions (printed : bool) =
 	(if not printed then print_animated "Choisissez les dimensions du plateau \"largeur,hauteur\" : ");
 	let input = read_line () in
@@ -63,7 +60,7 @@ let rec main_loop continue =
 		let argv = ask_user_nb_players false in
 		clear_terminal ();
 		let (nb_p, nb_b) = (List.nth argv 0, List.nth argv 1) in
-		let player_list = List.init (nb_p + nb_b) (fun i -> if i < nb_p then Player i else Bot(i, get_bot_by_id (List.nth argv (2 + i - nb_p)))) in
+		let player_list = List.init (nb_p + nb_b) (fun i -> if i < nb_p then Player i else Bot(i, List.nth argv (2 + i - nb_p))) in
 		play_game w h player_list;
 
 		print_animated "\nVoulez-vous jouer à nouveau ? (o/n) :";

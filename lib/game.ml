@@ -12,7 +12,6 @@ open Utils
  * act : applique le coup spécifique d'un joueur sur l'état du jeu
 *)
 
-let view (id : int) (gs : game_state) : game_view = {id = id; score = Array.to_list gs.score; map = copy_map gs.map}
 let update_score (score : int array) (id : int) (v : int) = score.(id) <- score.(id) + v
 
 (* Vérifie que le coup est valide puis l'applique *)
@@ -36,10 +35,10 @@ let rec game_loop outcome prev_gs =
 			| Player id ->
 				(print_animated ("Joueur " ^ (string_of_int id) ^ ", entrez un coup (ex : A0N 'case de coordonnées (A,0), murs Nord'): ");
 				get_player_play ())
-			| Bot (id, bot) ->
+			| Bot (id, idBot) ->
 				(print_animated ("Le bot " ^ (string_of_int id) ^ " est en train de jouer");
 				print_animatedf 0.1 "....................";
-				bot (view id gs))
+				Bots.get_bot_by_id idBot gs)
 		in let result = act gs.cur_player play gs in
 		game_loop result gs)
 	| Error (player, s) -> (
