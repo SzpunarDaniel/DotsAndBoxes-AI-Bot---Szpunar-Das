@@ -9,8 +9,8 @@ let game_name =
 	"|_____/  \\___/  \\__||___/ /_/    \\_\\|_| |_| \\__,_| |____/  \\___/ /_/\\_\ \\___||___/   \n"
 
 let clear_terminal () = 
-	if Sys.unix then ()
-		(*ignore (Sys.command "clear")*)
+	if Sys.unix then
+		ignore (Sys.command "clear")
 	else if Sys.win32 then
 		ignore (Sys.command "cls")
 	else
