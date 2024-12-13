@@ -9,6 +9,15 @@ let init_game_state (w: int) (h:int) (pl :player list) =
 	cur_player = List.nth pl 0; 
 	map = if Random.bool () then perlin_map w h else random_map w h} 
 
+(* gameStateDeepCopy permet de faire une copie profonde d'un gamestate *)
+let gameStateDeepCopy (gamestate : Apitype.game_state) : Apitype.game_state = 
+	{
+		score = Array.copy gamestate.score; 
+		player_list = List.map (fun x -> x) gamestate.player_list; 
+		cur_player = gamestate.cur_player;
+		map = copy_map gamestate.map
+	}
+
 let print_game_state (gs : game_state) = 
 	let pl = gs.player_list in 
 	let grid = [ 

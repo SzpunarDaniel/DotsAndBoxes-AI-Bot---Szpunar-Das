@@ -11,7 +11,7 @@ let prop_get_player_id =
   QCheck.Test.make ~count:10 ~name:"test_get_player_id"
   (make ~print: (fun n -> "test_get_player_id of " ^ string_of_int n)
   (QCheck.Gen.int_range 1 15))
-  (fun n -> get_player_id (Player n) = n && get_player_id (Bot (n,fun _ -> (0,0,N))) = n)
+  (fun n -> get_player_id (Player n) = n && get_player_id (Bot (n,0)) = n)
 
 let test_play_of_string _ = 
   assert_equal (play_of_string "A0N") (0,0,N);
