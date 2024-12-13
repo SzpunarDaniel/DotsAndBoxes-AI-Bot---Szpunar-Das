@@ -1,5 +1,6 @@
 open Map
 open Apitype
+open Minimax
 
 (* Module pour les "stratégies" des bots.
  * Chaque stratégie conçu doit être renseignée dans botList (main.ml) 
@@ -8,7 +9,7 @@ open Apitype
 
 (* Exemple de bot stupid *)
 let stupid_bot : botPlay =
-	fun (gs: game_state) ->
+	fun (gs : game_state) ->
 		let map = gs.map in 
 		if is_full map then 
 			raise (Invalid_argument "La partie est finie")
@@ -29,5 +30,19 @@ let stupid_bot : botPlay =
 				!p
 
 
-let botList : botPlay list = [stupid_bot]
+let miniMax_bot : botPlay = 
+	fun (gamestate : game_state) ->
+			let map = gamestate.map in 
+			if is_full map then 
+					raise (Invalid_argument "La partie est finie")
+			else 
+					let p = ref (-1, -1, N) in
+					p := Minimax.miniMax gamestate;
+					if !p = (-1, -1, N) then
+							raise (Invalid_argument "Aucun coup possible")
+					else
+							!p
+
+
+let botList : (botPlay list) = [stupid_bot;miniMax_bot]
 let get_bot_by_id n = List.nth botList n

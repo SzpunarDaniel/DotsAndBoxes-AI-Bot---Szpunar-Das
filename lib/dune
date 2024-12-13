@@ -1,5 +1,5 @@
 (library
  (name dnb)
  (public_name dnb.lib)
- (modules apitype map perlin game gamestate display utils bots player)
+ (modules apitype map perlin game gamestate display utils bots player minimax)
  (libraries unix))
