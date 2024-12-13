@@ -196,21 +196,38 @@ module Minimax = struct
       in aux 0 0; 
       !pipeList
 
-  (* Fonction qui renvoie la longueur d'un tube *)
-  let pipeLength (_, list) = List.length list
+  
+  (* Règles heuristiques : permet d'aiguiller le bot vers un bon résultat *)
 
-
-  (* Implémenter une fonction qui évalue les points à attribuer *)
 
   (* unsafeBoxes renvoie un score de -3 pour chaque boîte non fermée offerte à l'adversaire (pour la gestion de score de prédiction de l'ia) *)
   let rec unsafeBoxes pipeList score =
     match pipeList with
     |[] -> score
-    |(1, list)::next -> if List.length list = 1 then unsafeBoxes next (score - 3) else unsafeBoxes next score
+    |(1, list)::next -> if List.length list = 1 then unsafeBoxes next (score - 2) else unsafeBoxes next score
     |_::next -> unsafeBoxes next score
 
+  let rec unsafeBrokenCycle pipeList score =
+    match pipeList with
+    |[] -> score
+    |(c, _)::next when c = 2 || c = 3 -> unsafeBrokenCycle next (score - 5)
+    |_::next -> unsafeBrokenCycle next score
+
+  let rec didNotTakeABrokenPipe pipeList score =
+    match pipeList with
+    |[] -> score
+    |(1, list)::next -> didNotTakeABrokenPipe next (score - 2 * List.length list)
+    |_::next -> didNotTakeABrokenPipe next score
+
+  let rec noPipes pipeList score =
+    match pipeList with
+    |[] -> score
+    |(0, list)::next -> noPipes next (score+List.length list)
+    |_::next -> noPipes next score
 
 
+
+  (* Fonctions d'évaluations de score *)
 
   let bestPlay list = 
     let rec aux l bestScorePlay = 
@@ -221,7 +238,11 @@ module Minimax = struct
 
 
   let getScore gamestate = 
-    unsafeBoxes (findAllPipes gamestate) 0
+    gamestate.score.(get_player_id gamestate.cur_player) + (* score du joueur *)
+    unsafeBoxes (findAllPipes gamestate) 0 + (* -3 pour toutes les cases données gratuitement *)
+    unsafeBrokenCycle (findAllPipes gamestate) 0 + (* -5 pour tous les cycles donnés gratuitement *)
+    didNotTakeABrokenPipe (findAllPipes gamestate) 0 + (* -10 pour toutes les cellules données en chaine *)
+    noPipes (findAllPipes gamestate) 0 (* valorise le fait qu'il n'y ait pas de pipes cassés *)
 
   let rec miniMaxAux (outcome : Apitype.outcome) (maximize : bool) (alpha : int) (beta : int) (tourRestant : int) : int = 
     match outcome with
@@ -269,12 +290,12 @@ module Minimax = struct
                             (if old_player = newGamestate.cur_player then maximize else not maximize)
                             alpha beta (tourRestant-1)
                 in
-                let newWorstScore = max newScore worstScore in
-                let newBeta = max newWorstScore beta in 
+                let newWorstScore = min newScore worstScore in
+                let newBeta = min newWorstScore beta in 
                 (if beta <= alpha then newWorstScore
                   else betaPruning next newBeta newWorstScore)
               )
-              in betaPruning possiblesMoves beta min_int
+              in betaPruning possiblesMoves beta max_int
           )
       )
 
@@ -285,7 +306,8 @@ module Minimax = struct
       let scoreMoves = List.map (fun move -> 
           let newGamestate = Gamestate.gameStateDeepCopy gamestate in 
           let old_player = newGamestate.cur_player in
-          let currentScore = miniMaxAux (act old_player move newGamestate) (newGamestate.cur_player <> old_player) min_int max_int 3 in
+          let taille = if newGamestate.map.width * newGamestate.map.height > 25 then 1 else 2 in
+          let currentScore = miniMaxAux (act old_player move newGamestate) (newGamestate.cur_player <> old_player) min_int max_int taille in
           (currentScore, move)
       ) possibleMoves
     in snd (bestPlay scoreMoves)
